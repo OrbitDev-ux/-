@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 20% 98%;
+    --foreground: 240 10% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 12%;
+    --primary: 243 75% 59%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 10% 12%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+    --accent: 243 75% 96%;
+    --accent-foreground: 243 75% 40%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 71% 35%;
+    --success-foreground: 0 0% 100%;
+    --border: 240 6% 90%;
+    --input: 240 6% 88%;
+    --ring: 243 75% 59%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 240 10% 8%;
+    --foreground: 0 0% 96%;
+    --card: 240 9% 11%;
+    --card-foreground: 0 0% 96%;
+    --popover: 240 9% 11%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 243 80% 68%;
+    --primary-foreground: 240 10% 8%;
+    --secondary: 240 6% 16%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 240 6% 16%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 243 40% 20%;
+    --accent-foreground: 243 80% 80%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 96%;
+    --success: 142 60% 45%;
+    --success-foreground: 0 0% 100%;
+    --border: 240 6% 20%;
+    --input: 240 6% 22%;
+    --ring: 243 80% 68%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* react-markdown 본문(Notes) 기본 타이포 */
+.prose-note h1 { @apply text-2xl font-bold mt-6 mb-3; }
+.prose-note h2 { @apply text-xl font-semibold mt-5 mb-2; }
+.prose-note h3 { @apply text-lg font-semibold mt-4 mb-2; }
+.prose-note p { @apply leading-7 mb-3 text-foreground/90; }
+.prose-note ul { @apply list-disc pl-6 mb-3; }
+.prose-note ol { @apply list-decimal pl-6 mb-3; }
+.prose-note code { @apply bg-muted px-1.5 py-0.5 rounded text-sm; }
+.prose-note pre { @apply bg-muted p-4 rounded-lg overflow-x-auto mb-3; }
+.prose-note blockquote { @apply border-l-2 border-primary pl-4 italic text-muted-foreground; }
+.prose-note a { @apply text-primary underline underline-offset-2; }
+
+/* ============================================================
+   관리자 패널 — 모노 글래스모픽(mono-glassmorphic) 테마
+   학생용 화면과 시각적으로 분리해 "지금 관리자 영역에 있다"는 걸
+   직관적으로 인지시키되, 무채색 + 낮은 채도로 장시간 봐도 눈이 편하도록 설계합니다.
+   ============================================================ */
+.admin-shell {
+  --admin-bg: 222 18% 9%;
+  --admin-bg-elevated: 222 16% 13%;
+  --admin-border: 222 12% 22%;
+  --admin-text: 210 15% 92%;
+  --admin-text-muted: 215 10% 60%;
+  --admin-accent: 199 60% 60%;
+  --admin-danger: 0 65% 60%;
+  --admin-success: 152 45% 50%;
+
+  background-color: hsl(var(--admin-bg));
+  color: hsl(var(--admin-text));
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 15% 0%, hsl(222 20% 16% / 0.6), transparent 40%),
+    radial-gradient(circle at 85% 100%, hsl(199 30% 18% / 0.5), transparent 45%);
+}
+
+.admin-glass {
+  background-color: hsl(var(--admin-bg-elevated) / 0.6);
+  border: 1px solid hsl(var(--admin-border) / 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 1rem;
+}
+
+.admin-glass-strong {
+  background-color: hsl(var(--admin-bg-elevated) / 0.85);
+  border: 1px solid hsl(var(--admin-border));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 1rem;
+}
+
+.admin-text-muted { color: hsl(var(--admin-text-muted)); }
+.admin-border { border-color: hsl(var(--admin-border)); }
+.admin-accent { color: hsl(var(--admin-accent)); }
+.admin-danger  { color: hsl(var(--admin-danger)); }
+.admin-success { color: hsl(var(--admin-success)); }
+.admin-success { color: hsl(var(--admin-success)); }
